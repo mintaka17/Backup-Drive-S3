@@ -8,6 +8,8 @@ La instancia se enciende de forma programada, ejecuta el respaldo, y se apaga so
 
 ## Arquitectura
 
+<img width="686" height="622" alt="diagrama-backup" src="https://github.com/user-attachments/assets/011f0a59-26be-4668-8657-2d35e6985d12" />
+
 ```
 EventBridge Scheduler (Start)
         │ StartInstances
