@@ -10,29 +10,6 @@ La instancia se enciende de forma programada, ejecuta el respaldo, y se apaga so
 
 <img width="686" height="622" alt="diagrama-backup" src="https://github.com/user-attachments/assets/011f0a59-26be-4668-8657-2d35e6985d12" />
 
-```
-EventBridge Scheduler (Start)
-        │ StartInstances
-        ▼
-   EC2 Instance  ──── IAM Role (s3:PutObject + SSM) ────▶ Amazon S3
-        │                                                  (destino ZIP)
-      cron
-        │ dispara
-        ▼
-  orchestrator.sh  (script principal)
-        │
-        ▼
-  gdrive_to_s3_backup.sh  (rclone)
-        │  OAuth2 / API
-        ▼
-   Google Drive (origen)
-        │
-  shutdown al finalizar
-        │
-        ▼
-EventBridge Scheduler (Stop)  ← seguro si el script falla
-```
-
 **Flujo completo:**
 
 1. EventBridge Scheduler arranca la EC2 en el horario configurado.
